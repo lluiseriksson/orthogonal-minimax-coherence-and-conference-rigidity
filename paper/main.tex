@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Orthogonal Minimax Coherence, Conference-Matrix Rigidity, and Cyclotomic MUB Obstructions},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\muR}{\mu_{\RR}}
+\newcommand{\muTwoR}{\mu_{2}^{\RR}}
+
+\title{\textbf{Orthogonal Minimax Coherence, Conference-Matrix Rigidity,\\and Cyclotomic MUB Obstructions}}
+\author{Lluis Eriksson\thanks{Independent Researcher. Code, Lean~4.36.0 proofs, and zero-float certificates archived at \url{https://github.com/lluiseriksson/orthogonal-minimax-coherence-and-conference-rigidity} (\texttt{v1.0.0}, MIT / CC-BY-4.0, AIRR-FOUNDER-1.0). Manuscript and verification artifacts prepared with Google Antigravity assistance.}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the orthogonal minimax coherence problem
+$\muR(d) := \min_{U \in O(d)} \max_{i,j} |U_{ij}|$
+across the entire non-Hadamard residue class $d \equiv 2 \pmod{4}$ and establish a sharp polynomial secant lower bound with spectral rigidity for all odd dimensions $d \ge 3$.
+First, combining a three-line pure-polynomial identity with a Hadamard three-row sign-parity obstruction, we prove $\muR(d) \ge 1/\sqrt{d-1}$ for every $d = 4k+2 \ge 6$, together with a complete rigidity theorem: equality holds if and only if $\sqrt{d-1}\,U$ is a conference matrix up to column permutation.
+Pairing this rigidity with Paley constructions and Belevitch's sum-of-two-squares necessary condition yields an exact arithmetic dichotomy: $\muR(d) = 1/\sqrt{d-1}$ for every conference-matrix order (realized rationally in $O(10,\QQ)$ and $O(26,\QQ)$), whereas strict inequality $\muR(d) > 1/\sqrt{d-1}$ holds unconditionally whenever $d-1$ is not a sum of two squares ($d = 22, 34, 58, 70, 78, \dots$).
+Second, for every odd $d \ge 3$, a pure-polynomial secant bound yields $\muR(d) \ge 2/\sqrt{4d-3}$, strictly sharpening both the Welch bound $1/\sqrt{d}$ and the quadratic bound $\sqrt{2/(2d-1)}$.
+Analyzing the equality locus reduces attainment to a symmetric Seidel matrix satisfying $S^2 + S = (d-1)I_d$; zero trace forces $s = \sqrt{4d-3}$ to divide $d$ and hence $s \mid 3$, proving that equality holds if and only if $d = 3$ ($\muR(3) = 2/3$, rigidly attained by $I_3 - \frac{2}{3}J_3$) and strict inequality $\muR(d) > 2/\sqrt{4d-3}$ holds for every odd $d \ge 5$.
+Via rational skew-Cayley transforms we construct exact rational circulant witnesses in $SO(5,\QQ)$ ($\mu = 6/11 < 3/5$) and $SO(7,\QQ)$ ($\mu = 1188/2437 < 5/7$).
+Third, translating these bounds to real mutually unbiased bases (MUBs) quantifies the unavoidable real two-basis coherence excess over the complex Welch bound $1/d$, contrasted against an exhaustive exact $\ZZ[\zeta_{24}]$ cyclotomic ring search over all $24^5 = 7{,}962{,}624$ normalized phase vectors unbiased to $\{I_6, F_6\}$ in $\CC^6$, certifying exactly $12$ rays forming $4$ orthonormal bases whose distinct-ray overlaps lie strictly in $\{0, 1/3\}$ with zero pairs at $1/6$.
+A two-layer verification artifact accompanies the paper: Layer~1 formalizes the scalar-algebraic, parity, divisibility, and exact-witness arithmetic kernel in $20$ constructive, axiom-free Lean~4.36.0 theorems ($0$~\texttt{sorry}, $0$~\texttt{Classical.choice}); Layer~2 verifies all full matrix constructions, Belevitch classifications, and the exhaustive $\ZZ[\zeta_{24}]$ search in $16$ zero-float Python certificates and $56$ adversarial tests.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+For every integer $d \ge 1$, how delocalized can a $d$-by-$d$ real orthogonal matrix be?
+Formally, define the \emph{orthogonal minimax coherence}
+\begin{equation}
+  \muR(d) := \min_{U \in O(d)} \|U\|_{\max}, \qquad \|U\|_{\max} := \max_{1 \le i,j \le d} |U_{ij}|.
+\end{equation}
+Since each row of $U \in O(d)$ has unit Euclidean norm, the Welch lower bound~\cite{Welch1974} gives $\muR(d) \ge 1/\sqrt{d}$.
+Over $\CC^d$, the discrete Fourier transform $F_d = \frac{1}{\sqrt{d}}(\omega_d^{jk})$ attains the unitary minimum $1/\sqrt{d}$ in every dimension.
+Over $\RR^d$, equality $\muR(d) = 1/\sqrt{d}$ holds if and only if a real Hadamard matrix of order $d$ exists, which is impossible unless $d \in \{1, 2\}$ or $4 \mid d$.
+Outside Hadamard orders, the exact value of $\muR(d)$ has remained largely open apart from the elementary dimension $d = 3$, where $\muR(3) = 2/3$ is attained by the Householder reflection $I_3 - \frac{2}{3}J_3$.
+
+The same quantity governs the geometry of real mutually unbiased bases (MUBs)~\cite{WoottersFields1989,Boykin2005,Durt2010}.
+For two orthonormal bases $\mathcal{B}_1, \mathcal{B}_2$ of $\RR^d$ (or $\CC^d$) with change-of-basis matrix $U$, the maximum squared transition probability is $\mu_2(\mathcal{B}_1,\mathcal{B}_2) := \max_{u \in \mathcal{B}_1, v \in \mathcal{B}_2} |\langle u, v \rangle|^2 = \|U\|_{\max}^2$.
+Thus $\muTwoR(d) := \min_{\mathcal{B}_1,\mathcal{B}_2} \mu_2(\mathcal{B}_1,\mathcal{B}_2) = \muR(d)^2$ measures the optimal approximation to a pair of real MUBs when no Hadamard matrix of order $d$ exists.
+In dimension $d = 6$, the smallest non-prime-power dimension where the maximal number of complex MUBs is famously conjectured to be $3$ rather than $7$~\cite{Bengtsson2007,BrierleyWeigert2008,BrierleyWeigert2009,Jaming2009}, comparing the real obstruction ($\muTwoR(6) = 1/5 > 1/6$) against the complex cyclotomic obstruction highlights two sharply distinct algebraic mechanisms.
+
+\subsection*{Main Contributions}
+\begin{enumerate}
+  \item \textbf{Complete Resolution and Rigidity for $d \equiv 2 \pmod{4}$ (Theorem~\ref{thm:conference}).}
+  We prove $\muR(d) \ge 1/\sqrt{d-1}$ for every $d = 4k+2 \ge 6$ via a three-line pure-polynomial inequality and a Hadamard three-row sign-parity obstruction, with zero calculus.
+  We further establish complete rigidity: $\|U\|_{\max} = 1/\sqrt{d-1}$ if and only if $\sqrt{d-1}\,U$ is a conference matrix~\cite{Belevitch1950,GoethalsSeidel1967,DelsarteGoethalsSeidel1971} up to column permutation (closing all partial-zero cases $|N_0| \ge 3$, $|N_0|=1$, and $|N_0|=2$).
+  Combining this rigidity with Paley constructions~\cite{Paley1933} and Belevitch's theorem~\cite{Belevitch1950,Belevitch1968} yields an exact arithmetic dichotomy: $\muR(d) = 1/\sqrt{d-1}$ for every conference-matrix order ($d = 6, 10, 14, 18, 26, 30, \dots$), while $\muR(d) > 1/\sqrt{d-1}$ strictly whenever $d - 1$ is not a sum of two squares ($d = 22, 34, 58, 70, 78, 94, \dots$).
+
+  \item \textbf{Secant Bound, Unique $d=3$ Rigidity, and Rational Circulants for Odd $d$ (Theorem~\ref{thm:odd}).}
+  For every odd $d \ge 3$, we prove $\muR(d) \ge 2/\sqrt{4d-3}$ using a pure-polynomial secant identity.
+  Analyzing the equality locus forces $2\mu^{-1} U$ (up to signed permutations) to take the form $I_d + 2S$ where $S$ is a symmetric Seidel matrix~\cite{Seidel1976} obeying $S^2 + S = (d-1)I_d$.
+  Trace vanishing forces $s = \sqrt{4d-3}$ to be an integer dividing $d$, hence $s \mid (4d - s^2) = 3$, proving that equality holds if and only if $d = 3$ ($\muR(3) = 2/3$) and strict inequality $\muR(d) > 2/\sqrt{4d-3}$ holds for every odd $d \ge 5$.
+  Using rational skew-Cayley transforms $(I-A)(I+A)^{-1}$, we construct explicit exact rational circulant witnesses in $SO(5,\QQ)$ ($\mu = 6/11$) and $SO(7,\QQ)$ ($\mu = 1188/2437$), beating the Householder reflections $3/5$ and $5/7$.
+
+  \item \textbf{Real MUB Defect vs.\ Exact $\ZZ[\zeta_{24}]$ MUB-6 Obstruction (Theorem~\ref{thm:mub}).}
+  We translate Theorems~\ref{thm:conference}--\ref{thm:odd} into exact real two-basis MUB coherence excess bounds over $1/d$, and contrast them with an exhaustive exact ring computation in $\ZZ[\zeta_{24}] = \ZZ[x]/(x^8 - x^4 + 1)$ over all $24^5 = 7{,}962{,}624$ normalized $24$th-root phase vectors unbiased to $\{I_6, F_6\}$.
+  Exactly $12$ rays survive, forming $4$ orthonormal bases (an $8$-regular orthogonality graph whose complement is $2 K_{3,3}$) with distinct-ray overlaps strictly in $\{0, 1/3\}$ and zero pairs at the MUB-6 target $1/6$.
+\end{enumerate}
+
+\section{Minimax Coherence and Conference-Matrix Rigidity for \texorpdfstring{$d \equiv 2 \pmod{4}$}{d = 2 (mod 4)}}
+\label{sec:conference}
+
+Recall that a $d \times d$ \emph{conference matrix} $C$ has $0$ on the diagonal, $\pm 1$ off the diagonal, and satisfies $C^\top C = (d-1)I_d$~\cite{Belevitch1950,GoethalsSeidel1967}.
+For $d \equiv 2 \pmod{4}$, any conference matrix can be normalized to be symmetric, and Belevitch's theorem~\cite{Belevitch1950,Belevitch1968} states that a conference matrix of order $d \equiv 2 \pmod{4}$ can exist only if $d - 1 = a^2 + b^2$ is a sum of two integer squares.
+
+\begin{theorem}[Complete Minimax Coherence and Conference Rigidity for $d \equiv 2 \pmod{4}$]
+\label{thm:conference}
+Let $d = 4k + 2 \ge 6$.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Unconditional lower bound:} For every $U \in O(d)$,
+  \begin{equation}
+    \|U\|_{\max} \;\ge\; \frac{1}{\sqrt{d - 1}}.
+  \end{equation}
+  \item[\textup{(b)}] \emph{Complete rigidity:} An orthogonal matrix $U \in O(d)$ attains $\|U\|_{\max} = 1/\sqrt{d - 1}$ if and only if there exists a permutation matrix $\Pi$ such that $\sqrt{d - 1}\,U\Pi$ is a $d \times d$ conference matrix.
+  \item[\textup{(c)}] \emph{Belevitch--Paley arithmetic dichotomy:} Whenever a conference matrix of order $d$ exists (in particular for every $d = q + 1$ with $q \equiv 1 \pmod{4}$ a prime power via the Paley construction, including rational orthogonal realizations $\frac{1}{3}C_{10} \in O(10,\QQ)$ and $\frac{1}{5}C_{26} \in O(26,\QQ)$), we have exact equality $\muR(d) = 1/\sqrt{d - 1}$.
+  Conversely, whenever $d - 1$ is not a sum of two integer squares (for instance $d \in \{22, 34, 58, 70, 78, 94\}$ and every $d \equiv 4, 7 \pmod{9}$ with $d \equiv 2 \pmod{4}$), strict inequality holds:
+  \begin{equation}
+    \muR(d) \;>\; \frac{1}{\sqrt{d - 1}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first record two elementary scalar facts for any real numbers $0 \le x, y \le \mu$:
+\begin{align}
+  xy - (x^2 + y^2 - \mu^2) &= (\mu - x)(\mu - y) + x(\mu - x) + y(\mu - y) \ge 0, \label{eq:poly-id}\\
+  x^2 + y^2 + xy &\le 3\mu^2. \label{eq:neg-ub}
+\end{align}
+Both~\eqref{eq:poly-id} and~\eqref{eq:neg-ub} are immediate algebraic identities/bounds, with equality in~\eqref{eq:neg-ub} iff $x = y = \mu$, and equality in~\eqref{eq:poly-id} for $x, y > 0$ iff $x = y = \mu$.
+
+\medskip
+\noindent\emph{Proof of \textup{(a)}.}
+Suppose for contradiction that $U \in O(d)$ has $\mu := \|U\|_{\max} < 1/\sqrt{d-1}$, so $(d-1)\mu^2 < 1$.
+For every entry $U_{ij}$, unit row norm implies
+\begin{equation}
+  U_{ij}^2 = 1 - \sum_{\ell \neq j} U_{i\ell}^2 \ge 1 - (d-1)\mu^2 > 0,
+\end{equation}
+so every entry of $U$ is strictly nonzero and has a well-defined sign $\sigma_{ij} \in \{+1,-1\}$.
+Consider the first three rows $r_1, r_2, r_3$ of $U$ (valid since $d \ge 6$).
+Multiplying column $j$ by $\sigma_{1j}$ preserves $O(d)$ and $\|U\|_{\max}$ while ensuring $\sigma_{1j} = +1$ for all $j \in \{1,\dots,d\}$.
+Partition $\{1,\dots,d\}$ by the sign pairs $(\sigma_{2j}, \sigma_{3j})$ into four cardinalities $a, b, c, e$ corresponding to $(+,+), (+,-), (-,+), (-,-)$, so $a + b + c + e = d = 4k + 2$.
+The counts of positive entrywise products among the three pairs of rows are $p_{12} = a+b$, $p_{13} = a+c$, and $p_{23} = a+e$, whose sum is
+\begin{equation}
+  p_{12} + p_{13} + p_{23} = 2a + (a + b + c + e) = 2a + 4k + 2 \equiv 0 \pmod{2}.
+\end{equation}
+Since $3(2k+1) = 6k + 3$ is odd, we cannot have $p_{12} = p_{13} = p_{23} = 2k+1$.
+Hence some pair of rows $(u, v)$ among $\{r_1, r_2, r_3\}$ (after replacing $v$ by $-v$ if necessary) satisfies $|P| = p \ge 2k + 2$ and $|N| = q = d - p \le 2k$, where $P := \{j : u_j v_j > 0\}$ and $N := \{j : u_j v_j < 0\}$ partition $\{1,\dots,d\}$.
+
+Write $x_j := |u_j| \in (0,\mu]$ and $y_j := |v_j| \in (0,\mu]$.
+Using $\langle u, v \rangle = 0$,~\eqref{eq:poly-id} on $P$, $\sum_{j=1}^d (x_j^2 + y_j^2) = 2$, and~\eqref{eq:neg-ub} on $N$:
+\begin{align}
+  0 = \sum_{j \in P} x_j y_j - \sum_{j \in N} x_j y_j
+    &\ge \sum_{j \in P} (x_j^2 + y_j^2 - \mu^2) - \sum_{j \in N} x_j y_j \nonumber\\
+    &= 2 - p\mu^2 - \sum_{j \in N} (x_j^2 + y_j^2 + x_j y_j) \nonumber\\
+    &\ge 2 - (p + 3q)\mu^2 = 2 - (d + 2q)\mu^2. \label{eq:conf-core}
+\end{align}
+Because $q \le 2k = (d-2)/2$, we have $d + 2q \le 2(d-1)$, whence $2 \le 2(d-1)\mu^2$, i.e., $\mu^2 \ge 1/(d-1)$, contradicting $\mu < 1/\sqrt{d-1}$.
+
+\medskip
+\noindent\emph{Proof of \textup{(b)}.}
+If $\sqrt{d-1}\,U\Pi$ is a conference matrix, clearly $U \in O(d)$ and $\|U\|_{\max} = 1/\sqrt{d-1}$.
+Conversely, suppose $U \in O(d)$ attains $\mu = \|U\|_{\max} = 1/\sqrt{d-1}$.
+Call a row \emph{zero-bearing} if it contains at least one zero entry, and let $Z \subseteq \{1,\dots,d\}$ be the set of zero-bearing rows and $N_0 := \{1,\dots,d\} \setminus Z$ the set of strictly nonzero rows.
+
+\emph{Step 1 (Zero-bearing rows and distinct zero columns).}
+If row $i \in Z$ has $U_{ij} = 0$, then $1 = \sum_{\ell \neq j} U_{i\ell}^2 \le (d-1)\mu^2 = 1$, forcing $|U_{i\ell}| = \mu$ for all $\ell \neq j$; thus every row in $Z$ has a \emph{unique} zero entry and $d-1$ entries in $\{\pm\mu\}$.
+Moreover, two distinct rows $i_1, i_2 \in Z$ cannot have their unique zero in the same column $j$: otherwise $\mu^{-2}\langle r_{i_1}, r_{i_2}\rangle$ would be a sum of $d-1 = 4k+1$ (odd) numbers in $\{\pm 1\}$, which can never equal $0$.
+Therefore the zeros of $Z$ occupy $|Z|$ distinct columns $C_Z \subseteq \{1,\dots,d\}$.
+Applying the same unit-norm argument to each column $c \in C_Z$ shows that every column $c \in C_Z$ has a unique zero (in $Z$) and all remaining $d-1$ entries in $\{\pm\mu\}$; in particular, every entry in $N_0 \times C_Z$ has magnitude $\mu$.
+
+\emph{Step 2 (Eliminating $|N_0| \ge 3$).}
+If $|N_0| \ge 3$, every entry of any three rows in $N_0$ is strictly nonzero, so the exact sign-parity and polynomial derivation~\eqref{eq:conf-core} applies verbatim to some pair $u, v \in N_0$ with $q \le 2k$.
+Since $2 - 2(d-1)\mu^2 = 0$, equality must hold throughout~\eqref{eq:conf-core}.
+Because $x_j, y_j > 0$ for all $j$, equality in~\eqref{eq:poly-id} on $P$ and in~\eqref{eq:neg-ub} on $N$ forces $x_j = \mu$ for all $j \in \{1,\dots,d\}$, yielding $\|u\|_2^2 = d\mu^2 = d/(d-1) > 1$, a contradiction. Thus $|N_0| \le 2$.
+
+\emph{Step 3 (Eliminating $|N_0| = 1$).}
+If $N_0 = \{r_1\}$, let $C_0 = \{1,\dots,d\} \setminus C_Z = \{c_1\}$.
+By Step~1, row $r_1$ has $|C_Z| = d-1$ entries of magnitude $\mu$, whose sum of squares is already $(d-1)\mu^2 = 1$.
+Hence $U_{r_1, c_1} = 0$, contradicting $r_1 \in N_0$.
+
+\emph{Step 4 (Eliminating $|N_0| = 2$).}
+If $N_0 = \{r_1, r_2\}$, let $C_0 = \{c_1, c_2\}$.
+By Step~1, row $r_1$ has $|C_Z| = d-2$ entries of magnitude $\mu$, so $U_{r_1,c_1}^2 + U_{r_1,c_2}^2 = 1 - (d-2)\mu^2 = \mu^2$.
+Write $U_{r_1,c_1} = \mu\alpha$ and $U_{r_1,c_2} = \mu\beta$ with $\alpha^2 + \beta^2 = 1$ and $\alpha \neq 0$, $\beta \neq 0$.
+Since $|Z| = d - 2 \ge 4$, pick any row $i \in Z$; let $j_i \in C_Z$ be its unique zero column.
+Row $i$ has entries $\pm\mu$ in all $d-3 = 4k-1$ columns of $C_Z \setminus \{j_i\}$ and in $c_1, c_2$ (with signs $\sigma_1, \sigma_2 \in \{\pm 1\}$).
+Orthogonality $\langle r_1, r_i \rangle = 0$ divides by $\mu^2$ to give
+\begin{equation}
+  0 = m_i + \sigma_1 \alpha + \sigma_2 \beta,
+\end{equation}
+where $m_i$ is a sum of $4k-1$ (odd) numbers in $\{\pm 1\}$, hence an odd integer.
+Yet $(\sigma_1\alpha + \sigma_2\beta)^2 = \alpha^2 + \beta^2 + 2\sigma_1\sigma_2\alpha\beta = 1 + 2\sigma_1\sigma_2\alpha\beta \le 2 < 9$, so the odd integer $m_i$ must satisfy $m_i^2 = 1$.
+Consequently $1 + 2\sigma_1\sigma_2\alpha\beta = 1$, forcing $\alpha\beta = 0$, contradicting $\alpha, \beta \neq 0$.
+
+Therefore $N_0 = \emptyset$: every row and column contains a unique zero, and all off-zero entries lie in $\{\pm 1/\sqrt{d-1}\}$.
+Permuting columns to place the zeros on the diagonal makes $\sqrt{d-1}\,U\Pi$ a conference matrix.
+
+\medskip
+\noindent\emph{Proof of \textup{(c)}.}
+Because $O(d)$ is compact and $U \mapsto \|U\|_{\max}$ is continuous, $\muR(d)$ is attained by some $U^* \in O(d)$.
+By~\textup{(b)}, $\muR(d) = 1/\sqrt{d-1}$ if and only if a conference matrix of order $d$ exists.
+For every prime power $q \equiv 1 \pmod{4}$, Paley's quadratic-residue construction~\cite{Paley1933} yields a symmetric conference matrix of order $d = q+1$; when $q$ is an odd square ($q = 9, 25, 49, \dots$), $\frac{1}{\sqrt{q}} C_{q+1} \in O(q+1,\QQ)$ is rational orthogonal.
+Conversely, by Belevitch's theorem~\cite{Belevitch1950,Belevitch1968}, no conference matrix of order $d \equiv 2 \pmod{4}$ exists unless $d - 1$ is a sum of two squares, so compactness and~\textup{(b)} force strict inequality $\muR(d) > 1/\sqrt{d-1}$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_minimax_coherence_landscape.png}
+  \caption{\textbf{Orthogonal minimax coherence landscape across residue classes.}
+  \textup{(a)} Welch-normalized coherence $\sqrt{d}\,\muR(d)$ for $2 \le d \le 34$: Hadamard orders achieve $1$, conference orders ($d \equiv 2 \pmod{4}$, $d-1=a^2+b^2$) achieve $\sqrt{d/(d-1)}$ (Theorem~\ref{thm:conference}), red triangles mark the lower bound $\sqrt{d/(d-1)}$ at Belevitch-obstructed orders ($d=22, 34$) where strict inequality $\muR(d) > 1/\sqrt{d-1}$ holds, and odd orders satisfy the secant lower bound $2\sqrt{d/(4d-3)}$ (Theorem~\ref{thm:odd}) with exact rational witnesses at $d=3, 5, 7$.
+  \textup{(b)} Relative real two-basis MUB coherence excess $d\,\muTwoR(d) - 1$ comparing the odd secant bound $3/(4d-3)$, the quadratic bound $1/(2d-1)$, and the conference bound $1/(d-1)$.}
+  \label{fig:landscape}
+\end{figure}
+
+\section{Odd Dimensions: Secant Bound, Spectral Rigidity, and Rational Circulants}
+\label{sec:odd}
+
+For odd dimensions $d = 2k + 1 \ge 3$, every pair of orthogonal rows automatically has an unbalanced sign partition ($|P| \neq |N|$) whenever all entries are nonzero, eliminating the need for three rows.
+Replacing the quadratic bound~\eqref{eq:poly-id} by an exact secant linearization of $\sqrt{\mu^2 - s}$ sharpens the lower bound uniformly and yields a complete spectral-divisibility rigidity theorem.
+
+\begin{theorem}[Odd-Dimension Secant Bound, Unique $d=3$ Tightness, and Rational Witnesses]
+\label{thm:odd}
+Let $d = 2k + 1 \ge 3$ be odd.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Unconditional secant lower bound:} For every $U \in O(d)$,
+  \begin{equation}
+    \|U\|_{\max} \;\ge\; \frac{2}{\sqrt{4d - 3}} \;>\; \sqrt{\frac{2}{2d - 1}} \;>\; \frac{1}{\sqrt{d}}.
+  \end{equation}
+  \item[\textup{(b)}] \emph{Unique $d=3$ tightness via spectral divisibility:} Equality $\muR(d) = 2/\sqrt{4d-3}$ holds if and only if $d = 3$ (where $\muR(3) = 2/3$, rigidly attained up to signed row/column permutations by $I_3 - \frac{2}{3}J_3$).
+  For every odd $d \ge 5$, strict inequality holds unconditionally:
+  \begin{equation}
+    \muR(d) \;>\; \frac{2}{\sqrt{4d - 3}}.
+  \end{equation}
+  \item[\textup{(c)}] \emph{Exact rational circulant upper bounds:} Rational skew-Cayley transforms yield explicit special orthogonal circulant witnesses $U_5 = \frac{1}{11}\mathrm{circ}(3, 6, 2, -6, 6) \in SO(5,\QQ)$ and $U_7 = \frac{1}{2437}\mathrm{circ}(-939, -522, 1158, -384, 1188, 894, 1042) \in SO(7,\QQ)$, certifying
+  \begin{equation}
+    \frac{2}{\sqrt{17}} < \muR(5) \le \frac{6}{11} < \frac{3}{5}, \qquad
+    \frac{2}{5} < \muR(7) \le \frac{1188}{2437} < \frac{5}{7},
+  \end{equation}
+  strictly improving the Householder upper bounds $(d-2)/d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of \textup{(a)}.}
+Let $U \in O(d)$ with $\mu := \|U\|_{\max}$, and assume $\mu \le 2/\sqrt{4d - 3}$ (otherwise~\textup{(a)} is immediate).
+Since $4(d-1) < 4d - 3$, we have $(d-1)\mu^2 \le 4(d-1)/(4d-3) < 1$, so every entry satisfies $U_{ij}^2 \ge 1 - (d-1)\mu^2 > 0$ (strictly nonzero).
+Set $\Delta := d\mu^2 - 1$.
+Because $d$ is odd, the row entries cannot all equal $\pm 1/\sqrt{d}$ (else two rows would have inner product $\frac{1}{d}\sum_{j=1}^d (\pm 1) \neq 0$), so $0 < \Delta < \mu^2$.
+Let $r := \sqrt{\mu^2 - \Delta} = \sqrt{1 - (d-1)\mu^2} > 0$ and $c := (\mu - r)/\Delta > 0$.
+Since $2c\mu - c^2\Delta = c(2\mu - (\mu - r)) = (\mu - r)(\mu + r)/\Delta = 1$, we have the exact polynomial identity
+\begin{equation}
+  (\mu^2 - s) - (\mu - cs)^2 = c^2 s(\Delta - s) \ge 0 \qquad \forall\, s \in [0, \Delta],
+  \label{eq:secant-id}
+\end{equation}
+with equality iff $s \in \{0, \Delta\}$.
+Taking square roots (as $\mu - cs \ge \mu - c\Delta = r > 0$) gives $\sqrt{\mu^2 - s} \ge \mu - cs$ on $[0, \Delta]$.
+
+Now pick any two distinct rows $u, v$ of $U$.
+Since all entries are nonzero and $d = 2k+1$ is odd, replacing $v$ by $-v$ if necessary gives $|P| = p \ge k+1$ and $|N| = q = d - p \le k$.
+Define $s_j := \mu^2 - u_j^2 \in [0, \Delta]$ and $t_j := \mu^2 - v_j^2 \in [0, \Delta]$, so $\sum_{j=1}^d s_j = \sum_{j=1}^d t_j = \Delta$.
+On $P$, multiplying $|u_j| \ge \mu - c s_j$ and $|v_j| \ge \mu - c t_j$ yields
+\begin{equation}
+  |u_j v_j| \ge (\mu - c s_j)(\mu - c t_j) = \mu^2 - c\mu(s_j + t_j) + c^2 s_j t_j \ge \mu^2 - c\mu(s_j + t_j).
+  \label{eq:secant-prod}
+\end{equation}
+Summing~\eqref{eq:secant-prod} over $j \in P$, noting $\sum_{j \in P}(s_j + t_j) \le 2\Delta$ and $c\Delta = \mu - r$, gives
+\begin{equation}
+  \sum_{j \in P} |u_j v_j| \ge p\mu^2 - 2\mu c\Delta = (p - 2)\mu^2 + 2\mu r.
+\end{equation}
+On $N$, $\sum_{j \in N} |u_j v_j| \le q\mu^2$.
+Since $\langle u, v \rangle = 0$ and $q - p \le -1$, we obtain
+\begin{equation}
+  2\mu r \le (q - p + 2)\mu^2 \le \mu^2 \implies 2r \le \mu \implies 4\bigl(1 - (d-1)\mu^2\bigr) \le \mu^2,
+\end{equation}
+which rearranges to $(4d - 3)\mu^2 \ge 4$, proving $\mu \ge 2/\sqrt{4d - 3}$.
+The strict comparisons $4/(4d-3) > 2/(2d-1) > 1/d$ hold for all $d \ge 3$ because $4(2d-1) - 2(4d-3) = 2 > 0$ and $4d - (4d-3) = 3 > 0$.
+
+\medskip
+\noindent\emph{Proof of \textup{(b)}.}
+Suppose $U \in O(d)$ attains equality $\mu = 2/\sqrt{4d - 3}$.
+Then $r = \mu/2$, and for every pair of rows $(u, v)$ (oriented so $p \ge k+1$), equality must hold in every step of~\textup{(a)}:
+$p = k+1$, $q = k$; $s_j = t_j = 0$ for all $j \in N$; $\sum_{j \in P} s_j = \sum_{j \in P} t_j = \Delta$; $s_j, t_j \in \{0, \Delta\}$ by~\eqref{eq:secant-id}; and $s_j t_j = 0$ for all $j \in P$ by~\eqref{eq:secant-prod}.
+Consequently, every row of $U$ has \emph{exactly one} entry of magnitude $r = \mu/2$ and $d - 1$ entries of magnitude $\mu$, and no two rows share the column of their $(\mu/2)$-entry.
+
+Permuting columns so the $(\mu/2)$-entries lie on the diagonal, and scaling $M := \frac{2}{\mu} U$, we obtain an integer matrix $M$ with diagonal entries $\sigma_{ii} \in \{\pm 1\}$, off-diagonal entries $2\sigma_{ij}$ ($\sigma_{ij} \in \{\pm 1\}$), and $M M^\top = (4d - 3)I_d$.
+Multiplying row $i$ by $\sigma_{ii}$ preserves orthogonality and sets every diagonal entry of $M$ to $+1$.
+For any distinct rows $i \neq j$, orthogonality $\langle M_i, M_j \rangle = 0$ gives
+\begin{equation}
+  2(\sigma_{ij} + \sigma_{ji}) + 4 \sum_{\ell \neq i,j} \sigma_{i\ell}\sigma_{j\ell} = 0
+  \;\implies\;
+  \frac{\sigma_{ij} + \sigma_{ji}}{2} = -\sum_{\ell \neq i,j} \sigma_{i\ell}\sigma_{j\ell}.
+\end{equation}
+Because $d - 2$ is odd, the right-hand side is an odd integer; since $(\sigma_{ij} + \sigma_{ji})/2 \in \{-1, 0, +1\}$, it cannot be $0$, forcing $\sigma_{ij} = \sigma_{ji}$ for all $i \neq j$.
+Thus $M = I_d + 2S$, where $S$ is a symmetric Seidel matrix ($S = S^\top$, $S_{ii} = 0$, $S_{ij} \in \{\pm 1\}$ for $i \neq j$).
+Expanding $M^2 = (4d - 3)I_d$ yields
+\begin{equation}
+  I_d + 4S + 4S^2 = (4d - 3)I_d \;\iff\; S^2 + S = (d - 1)I_d.
+\end{equation}
+Every eigenvalue of $S$ therefore belongs to $\bigl\{\frac{-1 + \sqrt{4d - 3}}{2},\, \frac{-1 - \sqrt{4d - 3}}{2}\bigr\}$, with integer multiplicities $m_+, m_-$ summing to $d$.
+Since $\mathrm{tr}(S) = 0$,
+\begin{equation}
+  0 = -\frac{d}{2} + (m_+ - m_-)\frac{\sqrt{4d - 3}}{2}
+  \;\implies\;
+  (m_+ - m_-)\sqrt{4d - 3} = d.
+\end{equation}
+Because $d > 0$ and $m_+ - m_- \in \ZZ$, the quantity $s := \sqrt{4d - 3} = d / (m_+ - m_-)$ is rational and its square $4d - 3$ is an integer, so $s \in \ZZ_{>0}$ and $s \mid d$.
+Therefore $s \mid (4d - s^2) = 3$, forcing $s \in \{1, 3\}$.
+Since $d \ge 3$, $4d - 3 \ge 9$, so uniquely $s = 3$ and $d = 3$.
+At $d = 3$, $S^2 + S = 2I_3$ forces $S$ to have eigenvalues $1$ (multiplicity $2$) and $-2$ (multiplicity $1$), hence $S = -(J_3 - I_3)$ up to diagonal sign conjugation, recovering $U = I_3 - \frac{2}{3}J_3$ uniquely up to signed permutations.
+For every odd $d \ge 5$, compactness of $O(d)$ then yields strict inequality $\muR(d) > 2/\sqrt{4d - 3}$.
+
+\medskip
+\noindent\emph{Proof of \textup{(c)}.}
+For any skew-symmetric $A \in \QQ^{d \times d}$, the Cayley transform $U = (I_d - A)(I_d + A)^{-1}$ lies in $SO(d,\QQ)$.
+Taking circulant skew-symmetric generators on $\ZZ_5$ with $(a_1, a_2) = (1/2, -1)$ gives $U_5 = \frac{1}{11}\mathrm{circ}(3, 6, 2, -6, 6)$, satisfying $U_5^\top U_5 = I_5$, $\det(U_5) = +1$, and $\|U_5\|_{\max} = 6/11$.
+Taking $(a_1, a_2, a_3) = (4, -1, -2)$ on $\ZZ_7$ gives $U_7 = \frac{1}{2437}\mathrm{circ}(-939, -522, 1158, -384, 1188, 894, 1042) \in SO(7,\QQ)$ with $\|U_7\|_{\max} = 1188/2437$.
+Direct integer arithmetic confirms $4 \cdot 11^2 = 484 < 612 = 17 \cdot 6^2$, $6/11 < 3/5$, $2/5 < 1188/2437 < 5/7$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_conference_and_rational_witnesses.png}
+  \caption{\textbf{Exact rational witnesses and Belevitch arithmetic dichotomy.}
+  \textup{(a)} Rational orthogonal Paley conference matrix $\frac{1}{3}C_{10} \in O(10,\QQ)$ achieving $\muR(10) = 1/3$.
+  \textup{(b)} Exact rational circulant $U_5 \in SO(5,\QQ)$ achieving $\mu = 6/11 < 3/5$.
+  \textup{(c)} Belevitch dichotomy across all $25$ dimensions $d \equiv 2 \pmod{4}$ with $6 \le d \le 102$: Paley prime-power orders (blue), remaining sum-of-two-squares orders (green), and Belevitch-obstructed orders $d \in \{22, 34, 58, 70, 78, 94\}$ proving strict gap $\muR(d) > 1/\sqrt{d-1}$ (red).}
+  \label{fig:witnesses}
+\end{figure}
+
+\section{Real MUB Coherence Defect vs.\ Exact \texorpdfstring{$\ZZ[\zeta_{24}]$}{Z[zeta24]} MUB-6 Obstruction}
+\label{sec:mub}
+
+In quantum information theory, two orthonormal bases $\mathcal{B}_1, \mathcal{B}_2$ of $\FF^d$ ($\FF \in \{\RR, \CC\}$) are mutually unbiased if $|\langle u, v \rangle|^2 = 1/d$ for all $u \in \mathcal{B}_1, v \in \mathcal{B}_2$~\cite{WoottersFields1989,Durt2010}.
+While complex MUB pairs exist in every dimension via $F_d$, real MUB pairs fail whenever $d \notin \{1,2\} \cup 4\ZZ$~\cite{Boykin2005}.
+In $\CC^6$, pairs and triples of MUBs exist (including infinite continuous families of MUB-triplets~\cite{Bengtsson2007,Jaming2009}), whereas no quadruple of MUBs has ever been found~\cite{BrierleyWeigert2008,BrierleyWeigert2009}.
+We pair our exact real two-basis coherence defects with an exhaustive, zero-float algebraic certification of the $24$th-root cyclotomic sector unbiased to $\{I_6, F_6\}$.
+
+\begin{theorem}[Real MUB Excess and Exhaustive {$\ZZ[\zeta_{24}]$} MUB-6 Cyclotomic Obstruction]
+\label{thm:mub}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Unavoidable real two-basis MUB coherence excess:} Over all pairs of orthonormal bases $(\mathcal{B}_1,\mathcal{B}_2)$ of $\RR^d$, let $\muTwoR(d) := \min_{\mathcal{B}_1,\mathcal{B}_2} \max_{u \in \mathcal{B}_1, v \in \mathcal{B}_2} \langle u, v \rangle^2$. Then:
+  \begin{align}
+    \muTwoR(d) - \frac{1}{d} &\;\ge\; \frac{1}{d(d - 1)} && (d \equiv 2 \pmod{4},\; d \ge 6;\text{ strict if } d-1 \neq a^2+b^2), \\
+    \muTwoR(d) - \frac{1}{d} &\;\ge\; \frac{3}{d(4d - 3)} && (d \text{ odd},\; d \ge 3;\text{ exact } 1/9\text{ at } d=3,\text{ strict for } d \ge 5).
+  \end{align}
+  \item[\textup{(b)}] \emph{Exhaustive $\ZZ[\zeta_{24}]$ MUB-6 sector classification:} Let $\mathcal{V}_{24} \subset \CC^6$ be the subset of the $24^5 = 7{,}962{,}624$ normalized $24$th-root phase vectors $v = \frac{1}{\sqrt{6}}(1, \zeta_{24}^{e_1}, \dots, \zeta_{24}^{e_5})^\top$ ($e_j \in \ZZ/24\ZZ$) that are unbiased to both $I_6$ and the $6$-point Fourier basis $F_6$.
+  Exhaustive exact arithmetic in the cyclotomic ring $\ZZ[\zeta_{24}] \cong \ZZ[x]/(x^8 - x^4 + 1)$ certifies:
+  \begin{enumerate}
+    \item[\textup{(i)}] $|\mathcal{V}_{24}| = 12$ exactly;
+    \item[\textup{(ii)}] the orthogonality graph on $\mathcal{V}_{24}$ is $8$-regular (complement isomorphic to $2 K_{3,3}$) and contains exactly $4$ orthonormal bases (6-cliques);
+    \item[\textup{(iii)}] across all $\binom{12}{2} = 66$ distinct pairs in $\mathcal{V}_{24}$, the exact squared overlap spectrum is $\{0 \text{ (48 pairs)},\; 1/3 \text{ (18 pairs)}\}$, and across all $216$ vector pairs between distinct bases the spectrum is $\{0 \text{ (132)},\; 1/3 \text{ (72)},\; 1 \text{ (12)}\}$.
+    In particular, \emph{zero} pairs attain $|\langle u, v \rangle|^2 = 1/6$: no fourth basis unbiased to $\{I_6, F_6\}$ and any third basis in $\mathcal{V}_{24}$ exists within the $24$th-root cyclotomic sector.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~\textup{(a)} follows directly by squaring Theorems~\ref{thm:conference} and~\ref{thm:odd} since $\muTwoR(d) = \muR(d)^2$ and
+$\frac{1}{d-1} - \frac{1}{d} = \frac{1}{d(d-1)}$, $\frac{4}{4d-3} - \frac{1}{d} = \frac{3}{d(4d-3)}$.
+
+For~\textup{(b)}, note that the $(j,k)$-entry of $\sqrt{6}\,F_6$ is $\omega_6^{jk} = \zeta_{24}^{4jk}$.
+Unbiasedness of $v = \frac{1}{\sqrt{6}}(\zeta_{24}^{e_j})_{j=0}^5$ ($e_0 = 0$) to $F_6$ is equivalent in $\ZZ[\zeta_{24}]$ to $|S_k|^2 = 6$ for $k = 0,\dots,5$, where $S_k := \sum_{j=0}^5 \zeta_{24}^{e_j - 4jk}$.
+Splitting $S_k = E_k + O_k$ into even ($j \in \{0,2,4\}$) and odd ($j \in \{1,3,5\}$) indices satisfies $S_{k+3} = E_k - O_k$ for $k = 0,1,2$ because $\zeta_{24}^{-12j} = (-1)^j$.
+By the parallelogram law in $\ZZ[\zeta_{24}]$,
+\begin{equation}
+  |S_k|^2 + |S_{k+3}|^2 = 2(|E_k|^2 + |O_k|^2) = 12 \;\implies\; |E_k|^2 + |O_k|^2 = 6 \qquad (k = 0,1,2).
+\end{equation}
+This exact necessary invariant permits a lossless meet-in-the-middle partition of all $24^5 = 7{,}962{,}624$ phase tuples: indexing all $24^2 = 576$ even pairs $(e_2, e_4)$ by $(|E_0|^2, |E_1|^2, |E_2|^2) \in \ZZ[\zeta_{24}]^3$ and matching against all $24^3 = 13{,}824$ odd triples $(e_1, e_3, e_5)$ with complementary norm triple $(6 - |E_k|^2)_{k=0}^2$, then checking $|E_k \pm O_k|^2 = 6$ exactly in $\ZZ[x]/(x^8 - x^4 + 1)$.
+The exhaustive search (Certificate~\texttt{cert16}) returns exactly $12$ rays, partitions into two blocks of $3+3$ rays generating $2 \times 2 = 4$ orthonormal bases, and certifies every exact squared inner product in $\{0, 1/3\}$ for distinct rays.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_cyclotomic_mub6_obstruction.png}
+  \caption{\textbf{Exhaustive $\ZZ[\zeta_{24}]$ cyclotomic MUB-6 obstruction.}
+  \textup{(a)} Exact Gram overlap matrix $|\langle u_i, u_j \rangle|^2$ across all $12$ rays in $\mathcal{V}_{24}$ unbiased to $\{I_6, F_6\}$.
+  \textup{(b)} Distinct-ray overlap distribution ($48$ orthogonal pairs at $0$, $18$ pairs at $1/3$, and strictly $0$ pairs at the MUB-6 target $1/6$).}
+  \label{fig:mub6}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Summary of exact minimax coherence bounds, witnesses, and arithmetic regimes verified across Certificates~\texttt{cert01}--\texttt{cert15}.}
+  \label{tab:summary}
+  \begin{tabular}{@{}clllll@{}}
+    \toprule
+    $d$ & Class & Lower bound $\muR(d)$ & Exact / upper witness & Status & Excess $\muTwoR - \tfrac{1}{d}$ \\
+    \midrule
+    $3$ & odd & $2/3$ & $I_3 - \frac{2}{3}J_3$ & Exact tight (Thm.~\ref{thm:odd}) & $1/9$ \\
+    $5$ & odd & $2/\sqrt{17}$ (strict) & $\frac{1}{11}\mathrm{circ}(3,6,2,-6,6)$ & $\in (0.4851, 6/11]$ & $> 3/85$ \\
+    $6$ & $2\bmod 4$ & $1/\sqrt{5}$ & $\frac{1}{\sqrt{5}}C_6$ (Paley $p=5$) & Exact tight (Thm.~\ref{thm:conference}) & $1/30$ \\
+    $7$ & odd & $2/5$ (strict) & $\frac{1}{2437}\mathrm{circ}(\dots)$ & $\in (0.4000, 1188/2437]$ & $> 3/175$ \\
+    $10$ & $2\bmod 4$ & $1/3$ & $\frac{1}{3}C_{10} \in O(10,\QQ)$ & Exact rational tight & $1/90$ \\
+    $14$ & $2\bmod 4$ & $1/\sqrt{13}$ & $\frac{1}{\sqrt{13}}C_{14}$ (Paley $p=13$) & Exact tight & $1/182$ \\
+    $18$ & $2\bmod 4$ & $1/\sqrt{17}$ & $\frac{1}{\sqrt{17}}C_{18}$ (Paley $p=17$) & Exact tight & $1/306$ \\
+    $22$ & $2\bmod 4$ & $1/\sqrt{21}$ (strict) & Belevitch ($21 \neq a^2+b^2$) & Strict gap $> 1/\sqrt{21}$ & $> 1/462$ \\
+    $26$ & $2\bmod 4$ & $1/5$ & $\frac{1}{5}C_{26} \in O(26,\QQ)$ & Exact rational tight & $1/650$ \\
+    $30$ & $2\bmod 4$ & $1/\sqrt{29}$ & $\frac{1}{\sqrt{29}}C_{30}$ (Paley $p=29$) & Exact tight & $1/870$ \\
+    $34$ & $2\bmod 4$ & $1/\sqrt{33}$ (strict) & Belevitch ($33 \neq a^2+b^2$) & Strict gap $> 1/\sqrt{33}$ & $> 1/1122$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Formal Verification Architecture and Scope}
+\label{sec:verification}
+
+To prevent ambiguity between machine-checked proof scope and computational certification, our artifact separates two complementary verification layers:
+
+\begin{itemize}
+  \item \textbf{Layer 1 — Constructive Lean~4.36.0 Kernel} (\nolinkurl{lean/OrthogonalMinimaxCoherence.lean}):
+  Twenty theorems compiled with \nolinkurl{lean -DwarningAsError=true}, zero external dependencies, zero \texttt{sorry}, and zero \texttt{Classical.choice} (audited via \texttt{\#print axioms}).
+  Layer~1 machine-checks the complete scalar-algebraic, parity, divisibility, and exact-witness arithmetic kernel: polynomial identity~\eqref{eq:poly-id} and non-negativity (\texttt{thm01}--\texttt{thm03}), the Hadamard three-row sign-parity obstruction and $d = 4k+2$ coherence inequality (\texttt{thm04}--\texttt{thm07}), the odd-dimension secant identity~\eqref{eq:secant-id} and dominance over quadratic/Welch bounds (\texttt{thm08}--\texttt{thm10}), the unique $d=3$ spectral-divisibility theorem $s^2 = 4d-3 \wedge s \mid d \Rightarrow d = 3$ (\texttt{thm11}), exact rational orthogonality and entry inequalities for $U_3, U_5, U_7$ (\texttt{thm12}--\texttt{thm14}), infinite Belevitch mod-$9$ and mod-$49$ sum-of-two-squares obstructions (\texttt{thm15}--\texttt{thm18}), rational conference squares (\texttt{thm19}), and MUB coherence excesses (\texttt{thm20}).
+  The finite-sum matrix/vector aggregation steps (such as summing~\eqref{eq:poly-id} over $P, N$, applying matrix orthogonality to $N_0 \times C_Z$, and taking eigenvalues/trace of $S$) are proved in full mathematical detail in Sections~\ref{sec:conference}--\ref{sec:odd}.
+
+  \item \textbf{Layer 2 — Zero-Float Exact Python Verifier} (\nolinkurl{verification/verify_orthogonal_coherence.py}):
+  An AST-audited pure standard-library verifier using strictly \texttt{int} and \nolinkurl{fractions.Fraction} (zero floating-point operations, zero numeric division or exponentiation, zero \nolinkurl{limit_denominator}), emitting $16$ SHA-256 certificates under \nolinkurl{certificates/MANIFEST.json} and validated by $56$ adversarial \texttt{pytest} checks.
+  Layer~2 independently verifies Paley conference matrices for $d \in \{6, 10, 14, 18, 26, 30, 38, 42, 54, 62\}$ (including $\mathrm{GF}(9)$ and $\mathrm{GF}(25)$ constructions), the complete Belevitch classification for $6 \le d \le 102$, exact matrix orthogonality for $U_3, U_5, U_7$ (together with $\det(U_3) = -1$ and $\det(U_5) = \det(U_7) = +1$ in the adversarial test suite), the spectral-divisibility scan for all odd $d \le 1001$ in Certificate~\texttt{cert13} (extended to $d \le 5001$ in \nolinkurl{tests/test_adversarial.py}), and the exhaustive $24^5$-vector $\ZZ[\zeta_{24}]$ ring search of Theorem~\ref{thm:mub}(b).
+\end{itemize}
+
+\begin{remark}[Open Directions]
+Two sharp open questions remain directly highlighted by Theorems~\ref{thm:conference} and~\ref{thm:odd}:
+\textup{(i)}~determining the exact value of $\muR(5) \in (2/\sqrt{17},\, 6/11]$ (and general odd $\muR(2k+1)$ for $k \ge 2$), where our spectral-divisibility obstruction rules out $2/\sqrt{4d-3}$ uniformly; and
+\textup{(ii)}~quantifying the Belevitch coherence gap $\muR(d) - 1/\sqrt{d-1} > 0$ at the first obstructed order $d = 22$, where conference-matrix rigidity proves no zero-diagonal $\pm 1/\sqrt{21}$ minimizer can exist.
+\end{remark}
+
+\begin{thebibliography}{14}
+
+\bibitem{Belevitch1950}
+V.~Belevitch,
+\emph{Theory of $2n$-terminal networks with applications to conference telephony},
+Electr.\ Commun.\ \textbf{27} (1950), 231--244.
+
+\bibitem{Belevitch1968}
+V.~Belevitch,
+\emph{Conference networks and Hadamard matrices},
+Ann.\ Soc.\ Sci.\ Bruxelles S\'er.\ I \textbf{82} (1968), 13--32.
+
+\bibitem{Bengtsson2007}
+I.~Bengtsson, W.~Bruzda, \AA.~Ericsson, J.-\AA.~Larsson, W.~Tadej, and K.~\.Zyczkowski,
+\emph{Mutually unbiased bases and Hadamard matrices of order six},
+J.\ Math.\ Phys.\ \textbf{48} (2007), 052106.
+
+\bibitem{Boykin2005}
+P.~O.~Boykin, M.~Sitharam, M.~Tarifi, and P.~Wocjan,
+\emph{Real mutually unbiased bases},
+arXiv:quant-ph/0502024 (2005).
+
+\bibitem{BrierleyWeigert2008}
+S.~Brierley and S.~Weigert,
+\emph{Maximal sets of mutually unbiased quantum states in dimension 6},
+Phys.\ Rev.\ A \textbf{78} (2008), 042312.
+
+\bibitem{BrierleyWeigert2009}
+S.~Brierley and S.~Weigert,
+\emph{Constructing mutually unbiased bases in dimension six},
+Phys.\ Rev.\ A \textbf{79} (2009), 052316.
+
+\bibitem{DelsarteGoethalsSeidel1971}
+P.~Delsarte, J.~M.~Goethals, and J.~J.~Seidel,
+\emph{Orthogonal matrices with zero diagonal. II},
+Canad.\ J.\ Math.\ \textbf{23} (1971), 816--832.
+
+\bibitem{Durt2010}
+T.~Durt, B.-G.~Englert, I.~Bengtsson, and K.~\.Zyczkowski,
+\emph{On mutually unbiased bases},
+Int.\ J.\ Quantum Inform.\ \textbf{8} (2010), 535--640.
+
+\bibitem{GoethalsSeidel1967}
+J.~M.~Goethals and J.~J.~Seidel,
+\emph{Orthogonal matrices with zero diagonal},
+Canad.\ J.\ Math.\ \textbf{19} (1967), 1001--1010.
+
+\bibitem{Jaming2009}
+P.~Jaming, M.~Matolcsi, P.~M\'ora, F.~Sz\"oll\H{o}si, and M.~Weiner,
+\emph{A generalized Pauli problem and an infinite family of MUB-triplets in dimension 6},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{42} (2009), 245305.
+
+\bibitem{Paley1933}
+R.~E.~A.~C.~Paley,
+\emph{On orthogonal matrices},
+J.\ Math.\ Phys.\ \textbf{12} (1933), 311--320.
+
+\bibitem{Seidel1976}
+J.~J.~Seidel,
+\emph{A survey of two-graphs},
+in \emph{Colloquio Internazionale sulle Teorie Combinatorie (Roma, 1973)}, Tomo~I,
+Accad.\ Naz.\ Lincei (1976), 481--511.
+
+\bibitem{Welch1974}
+L.~R.~Welch,
+\emph{Lower bounds on the maximum cross correlation of signals},
+IEEE Trans.\ Inform.\ Theory \textbf{20} (1974), 397--399.
+
+\bibitem{WoottersFields1989}
+W.~K.~Wootters and B.~D.~Fields,
+\emph{Optimal state-determination by mutually unbiased measurements},
+Ann.\ Physics \textbf{191} (1989), 363--381.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,41 @@
+{
+  "coherence_squared_exact": "1/13",
+  "ct_c_equals_d_minus_1_I": true,
+  "off_diagonal_pm1": true,
+  "order_d": 14,
+  "row_0": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "row_1": [
+    1,
+    0,
+    1,
+    -1,
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1,
+    -1,
+    1
+  ],
+  "symmetric": true,
+  "theorem_tag": "Theorem 1 (Paley Conference Attainment d=14)",
+  "zero_diagonal": true
+}

@@ -1,0 +1,19 @@
+{
+  "beats_householder": true,
+  "denominator": 11,
+  "dimension_d": 5,
+  "first_row": [
+    3,
+    6,
+    2,
+    -6,
+    6
+  ],
+  "householder_upper_bound": "3/5",
+  "max_numerator": 6,
+  "mu_exact": "6/11",
+  "mu_squared_exact": "36/121",
+  "orthogonality_M_T_M_eq_denom2_I": true,
+  "secant_lower_bound_sq": "4/17",
+  "theorem_tag": "Theorem 2 (Rational Circulant SO(5,Q) Witness mu=6/11)"
+}

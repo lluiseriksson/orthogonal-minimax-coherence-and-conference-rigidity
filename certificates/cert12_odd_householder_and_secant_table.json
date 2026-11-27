@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "dimension_d": 3,
+      "householder_mu": "2/3",
+      "quad_lb_sq": "2/5",
+      "secant_lb_sq": "4/9",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/3"
+    },
+    {
+      "dimension_d": 5,
+      "householder_mu": "3/5",
+      "quad_lb_sq": "2/9",
+      "secant_lb_sq": "4/17",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/5"
+    },
+    {
+      "dimension_d": 7,
+      "householder_mu": "5/7",
+      "quad_lb_sq": "2/13",
+      "secant_lb_sq": "4/25",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/7"
+    },
+    {
+      "dimension_d": 9,
+      "householder_mu": "7/9",
+      "quad_lb_sq": "2/17",
+      "secant_lb_sq": "4/33",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/9"
+    },
+    {
+      "dimension_d": 11,
+      "householder_mu": "9/11",
+      "quad_lb_sq": "2/21",
+      "secant_lb_sq": "4/41",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/11"
+    },
+    {
+      "dimension_d": 13,
+      "householder_mu": "11/13",
+      "quad_lb_sq": "2/25",
+      "secant_lb_sq": "4/49",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/13"
+    },
+    {
+      "dimension_d": 15,
+      "householder_mu": "13/15",
+      "quad_lb_sq": "2/29",
+      "secant_lb_sq": "4/57",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/15"
+    },
+    {
+      "dimension_d": 17,
+      "householder_mu": "15/17",
+      "quad_lb_sq": "2/33",
+      "secant_lb_sq": "4/65",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/17"
+    },
+    {
+      "dimension_d": 19,
+      "householder_mu": "17/19",
+      "quad_lb_sq": "2/37",
+      "secant_lb_sq": "4/73",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/19"
+    },
+    {
+      "dimension_d": 21,
+      "householder_mu": "19/21",
+      "quad_lb_sq": "2/41",
+      "secant_lb_sq": "4/81",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/21"
+    },
+    {
+      "dimension_d": 23,
+      "householder_mu": "21/23",
+      "quad_lb_sq": "2/45",
+      "secant_lb_sq": "4/89",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/23"
+    },
+    {
+      "dimension_d": 25,
+      "householder_mu": "23/25",
+      "quad_lb_sq": "2/49",
+      "secant_lb_sq": "4/97",
+      "secant_strictly_beats_quad": true,
+      "welch_lb_sq": "1/25"
+    }
+  ],
+  "theorem_tag": "Theorem 2 (Odd-Dimension Secant vs Quadratic vs Welch Hierarchy d=3..25)"
+}

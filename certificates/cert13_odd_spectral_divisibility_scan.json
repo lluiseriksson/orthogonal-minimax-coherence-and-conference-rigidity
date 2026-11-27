@@ -1,0 +1,164 @@
+{
+  "odd_dimensions_scanned": 500,
+  "perfect_square_candidates": [
+    {
+      "d": 3,
+      "s": 3,
+      "s_divides_d": true
+    },
+    {
+      "d": 7,
+      "s": 5,
+      "s_divides_d": false
+    },
+    {
+      "d": 13,
+      "s": 7,
+      "s_divides_d": false
+    },
+    {
+      "d": 21,
+      "s": 9,
+      "s_divides_d": false
+    },
+    {
+      "d": 31,
+      "s": 11,
+      "s_divides_d": false
+    },
+    {
+      "d": 43,
+      "s": 13,
+      "s_divides_d": false
+    },
+    {
+      "d": 57,
+      "s": 15,
+      "s_divides_d": false
+    },
+    {
+      "d": 73,
+      "s": 17,
+      "s_divides_d": false
+    },
+    {
+      "d": 91,
+      "s": 19,
+      "s_divides_d": false
+    },
+    {
+      "d": 111,
+      "s": 21,
+      "s_divides_d": false
+    },
+    {
+      "d": 133,
+      "s": 23,
+      "s_divides_d": false
+    },
+    {
+      "d": 157,
+      "s": 25,
+      "s_divides_d": false
+    },
+    {
+      "d": 183,
+      "s": 27,
+      "s_divides_d": false
+    },
+    {
+      "d": 211,
+      "s": 29,
+      "s_divides_d": false
+    },
+    {
+      "d": 241,
+      "s": 31,
+      "s_divides_d": false
+    },
+    {
+      "d": 273,
+      "s": 33,
+      "s_divides_d": false
+    },
+    {
+      "d": 307,
+      "s": 35,
+      "s_divides_d": false
+    },
+    {
+      "d": 343,
+      "s": 37,
+      "s_divides_d": false
+    },
+    {
+      "d": 381,
+      "s": 39,
+      "s_divides_d": false
+    },
+    {
+      "d": 421,
+      "s": 41,
+      "s_divides_d": false
+    },
+    {
+      "d": 463,
+      "s": 43,
+      "s_divides_d": false
+    },
+    {
+      "d": 507,
+      "s": 45,
+      "s_divides_d": false
+    },
+    {
+      "d": 553,
+      "s": 47,
+      "s_divides_d": false
+    },
+    {
+      "d": 601,
+      "s": 49,
+      "s_divides_d": false
+    },
+    {
+      "d": 651,
+      "s": 51,
+      "s_divides_d": false
+    },
+    {
+      "d": 703,
+      "s": 53,
+      "s_divides_d": false
+    },
+    {
+      "d": 757,
+      "s": 55,
+      "s_divides_d": false
+    },
+    {
+      "d": 813,
+      "s": 57,
+      "s_divides_d": false
+    },
+    {
+      "d": 871,
+      "s": 59,
+      "s_divides_d": false
+    },
+    {
+      "d": 931,
+      "s": 61,
+      "s_divides_d": false
+    },
+    {
+      "d": 993,
+      "s": 63,
+      "s_divides_d": false
+    }
+  ],
+  "theorem_tag": "Theorem 2 (Unique d=3 Spectral Divisibility Rigidity Scan d <= 1001)",
+  "tight_solutions": [
+    3
+  ]
+}

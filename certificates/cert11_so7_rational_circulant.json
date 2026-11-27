@@ -1,0 +1,21 @@
+{
+  "beats_householder": true,
+  "denominator": 2437,
+  "dimension_d": 7,
+  "first_row": [
+    -939,
+    -522,
+    1158,
+    -384,
+    1188,
+    894,
+    1042
+  ],
+  "householder_upper_bound": "5/7",
+  "max_numerator": 1188,
+  "mu_exact": "1188/2437",
+  "mu_squared_exact": "1411344/5938969",
+  "orthogonality_M_T_M_eq_denom2_I": true,
+  "secant_lower_bound_sq": "4/25",
+  "theorem_tag": "Theorem 2 (Rational Circulant SO(7,Q) Witness mu=1188/2437)"
+}

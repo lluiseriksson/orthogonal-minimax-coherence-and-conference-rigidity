@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you cite this work, please use the metadata below."
+title: "Orthogonal Minimax Coherence, Conference-Matrix Rigidity, and Cyclotomic MUB Obstructions"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+date-released: "2026-11-27"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/orthogonal-minimax-coherence-and-conference-rigidity"
+keywords:
+  - orthogonal matrices
+  - minimax coherence
+  - conference matrices
+  - Belevitch theorem
+  - mutually unbiased bases
+  - Lean 4 formal verification

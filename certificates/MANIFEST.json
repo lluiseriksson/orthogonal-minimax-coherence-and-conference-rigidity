@@ -1,0 +1,104 @@
+{
+  "paper_id": "paper124-orthogonal-minimax-coherence-and-conference-rigidity",
+  "author": "Lluis Eriksson",
+  "certificate_count": 16,
+  "zero_float_policy": "pure int and fractions.Fraction only",
+  "certificates": [
+    {
+      "file": "cert01_paley_conference_d6.json",
+      "sha256": "0b2c60a8e3d0ad9c3183f2f8e0ef53a55a602679a0461ce7f201cc693afe49b3",
+      "bytes": 348,
+      "theorem_tag": "Theorem 1 (Paley Conference Attainment d=6)"
+    },
+    {
+      "file": "cert02_paley_conference_d10_gf9.json",
+      "sha256": "dc6a7e31e8b07c65422fcb734ac82dc3c97b59ccb54a0e3967006c994ac20fbe",
+      "bytes": 408,
+      "theorem_tag": "Theorem 1 (Paley Conference Attainment d=10)"
+    },
+    {
+      "file": "cert03_paley_conference_d14.json",
+      "sha256": "1fdb4eede1c8eb05a6d67a0cb53b282552fbc344e510a92269f48cd7a9db9d8d",
+      "bytes": 467,
+      "theorem_tag": "Theorem 1 (Paley Conference Attainment d=14)"
+    },
+    {
+      "file": "cert04_paley_conference_d18.json",
+      "sha256": "de50ef3f8d32d792606b4c55fef0722c56dadf70af4f20960a65917ea50052dc",
+      "bytes": 525,
+      "theorem_tag": "Theorem 1 (Paley Conference Attainment d=18)"
+    },
+    {
+      "file": "cert05_paley_conference_d26_gf25.json",
+      "sha256": "557e7ab493d62e8b0c7d1648696142d8f4f94849d0411777eaa7547e5620449d",
+      "bytes": 641,
+      "theorem_tag": "Theorem 1 (Paley Conference Attainment d=26)"
+    },
+    {
+      "file": "cert06_paley_conference_d30.json",
+      "sha256": "73dcb956f0e43a588973c0dd09f963e4048b5d50fe6ef675ddaa86047734ca58",
+      "bytes": 699,
+      "theorem_tag": "Theorem 1 (Paley Conference Attainment d=30)"
+    },
+    {
+      "file": "cert07_higher_paley_conferences.json",
+      "sha256": "62bd65bd92b6ed0ce9d1c49fe422153f7e02bf01848e0ef53b3f0d6db986b9cc",
+      "bytes": 574,
+      "theorem_tag": "Theorem 1 (Higher Paley Conference Orders d=38,42,54,62)"
+    },
+    {
+      "file": "cert08_belevitch_dichotomy_le102.json",
+      "sha256": "6ad5ef95409c3d83e629dce72801a50c28d53a93ab60a269822f13a7c018f7b1",
+      "bytes": 5466,
+      "theorem_tag": "Theorem 1 (Belevitch Sum-of-Two-Squares Dichotomy d <= 102)"
+    },
+    {
+      "file": "cert09_o3_exact_witness.json",
+      "sha256": "c30779e36de0022963d0d2ee65ddb3030fa10258f98f509f12927675e599adf4",
+      "bytes": 329,
+      "theorem_tag": "Theorem 2 (Exact O(3) Minimax Witness mu=2/3)"
+    },
+    {
+      "file": "cert10_so5_rational_circulant.json",
+      "sha256": "b4cc4fed46653e99163c4a241f0eff11ee06bbf31f6afce6cd7bcb184e95ad51",
+      "bytes": 395,
+      "theorem_tag": "Theorem 2 (Rational Circulant SO(5,Q) Witness mu=6/11)"
+    },
+    {
+      "file": "cert11_so7_rational_circulant.json",
+      "sha256": "9a4949b1f329deae29de2347788947d73b40908f5f3d8aba5eb31574f9c5a5f4",
+      "bytes": 452,
+      "theorem_tag": "Theorem 2 (Rational Circulant SO(7,Q) Witness mu=1188/2437)"
+    },
+    {
+      "file": "cert12_odd_householder_and_secant_table.json",
+      "sha256": "f7f981a42fe3b6786f89042b7616caf7401f49b6bcd598bdad23060816aa9189",
+      "bytes": 2480,
+      "theorem_tag": "Theorem 2 (Odd-Dimension Secant vs Quadratic vs Welch Hierarchy d=3..25)"
+    },
+    {
+      "file": "cert13_odd_spectral_divisibility_scan.json",
+      "sha256": "4bf2d26903762e7da889a3983c1690e95289d77a99ed50a79c089a7dbc09f649",
+      "bytes": 2381,
+      "theorem_tag": "Theorem 2 (Unique d=3 Spectral Divisibility Rigidity Scan d <= 1001)"
+    },
+    {
+      "file": "cert14_rational_conference_orthogonal_o10_o26.json",
+      "sha256": "7f05c8aa1131a445b243c7c0664f84e766f87fb7d74ae0663e174723f706c474",
+      "bytes": 293,
+      "theorem_tag": "Theorem 1 (Exact Rational Orthogonal Conference Attainment in O(10,Q) and O(26,Q))"
+    },
+    {
+      "file": "cert15_real_mub_coherence_excess.json",
+      "sha256": "7b477143ba90806c4c9abd0df36cbc635209ff55780d5edf0765277fae56ea87",
+      "bytes": 2518,
+      "theorem_tag": "Theorem 3 (Real Two-Basis MUB Coherence Excess vs Complex Welch Bound)"
+    },
+    {
+      "file": "cert16_mub6_zeta24_cyclotomic_obstruction.json",
+      "sha256": "fe9c016a4105e4a1dc80b91b316420679c3efe81ec84025a28ec73dd2e70e9c6",
+      "bytes": 1669,
+      "theorem_tag": "Theorem 3 (Exhaustive Z[zeta_24] MUB-6 Cyclotomic Sector Obstruction)"
+    }
+  ]
+}

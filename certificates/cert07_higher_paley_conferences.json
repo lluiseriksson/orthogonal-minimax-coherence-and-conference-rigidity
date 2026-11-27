@@ -1,0 +1,29 @@
+{
+  "orders": [
+    {
+      "coherence_squared_exact": "1/37",
+      "order_d": 38,
+      "prime_p": 37,
+      "verified": true
+    },
+    {
+      "coherence_squared_exact": "1/41",
+      "order_d": 42,
+      "prime_p": 41,
+      "verified": true
+    },
+    {
+      "coherence_squared_exact": "1/53",
+      "order_d": 54,
+      "prime_p": 53,
+      "verified": true
+    },
+    {
+      "coherence_squared_exact": "1/61",
+      "order_d": 62,
+      "prime_p": 61,
+      "verified": true
+    }
+  ],
+  "theorem_tag": "Theorem 1 (Higher Paley Conference Orders d=38,42,54,62)"
+}

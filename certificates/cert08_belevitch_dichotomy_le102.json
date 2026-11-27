@@ -1,0 +1,271 @@
+{
+  "obstructed_orders_le102": [
+    22,
+    34,
+    58,
+    70,
+    78,
+    94
+  ],
+  "table": [
+    {
+      "d_minus_1": 5,
+      "is_sum_of_two_squares": true,
+      "order_d": 6,
+      "paley_prime_power": true,
+      "representation": [
+        1,
+        2
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 9,
+      "is_sum_of_two_squares": true,
+      "order_d": 10,
+      "paley_prime_power": true,
+      "representation": [
+        0,
+        3
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 13,
+      "is_sum_of_two_squares": true,
+      "order_d": 14,
+      "paley_prime_power": true,
+      "representation": [
+        2,
+        3
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 17,
+      "is_sum_of_two_squares": true,
+      "order_d": 18,
+      "paley_prime_power": true,
+      "representation": [
+        1,
+        4
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 21,
+      "is_sum_of_two_squares": false,
+      "order_d": 22,
+      "paley_prime_power": false,
+      "representation": null,
+      "strict_gap_proved": true
+    },
+    {
+      "d_minus_1": 25,
+      "is_sum_of_two_squares": true,
+      "order_d": 26,
+      "paley_prime_power": true,
+      "representation": [
+        0,
+        5
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 29,
+      "is_sum_of_two_squares": true,
+      "order_d": 30,
+      "paley_prime_power": true,
+      "representation": [
+        2,
+        5
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 33,
+      "is_sum_of_two_squares": false,
+      "order_d": 34,
+      "paley_prime_power": false,
+      "representation": null,
+      "strict_gap_proved": true
+    },
+    {
+      "d_minus_1": 37,
+      "is_sum_of_two_squares": true,
+      "order_d": 38,
+      "paley_prime_power": true,
+      "representation": [
+        1,
+        6
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 41,
+      "is_sum_of_two_squares": true,
+      "order_d": 42,
+      "paley_prime_power": true,
+      "representation": [
+        4,
+        5
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 45,
+      "is_sum_of_two_squares": true,
+      "order_d": 46,
+      "paley_prime_power": false,
+      "representation": [
+        3,
+        6
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 49,
+      "is_sum_of_two_squares": true,
+      "order_d": 50,
+      "paley_prime_power": true,
+      "representation": [
+        0,
+        7
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 53,
+      "is_sum_of_two_squares": true,
+      "order_d": 54,
+      "paley_prime_power": true,
+      "representation": [
+        2,
+        7
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 57,
+      "is_sum_of_two_squares": false,
+      "order_d": 58,
+      "paley_prime_power": false,
+      "representation": null,
+      "strict_gap_proved": true
+    },
+    {
+      "d_minus_1": 61,
+      "is_sum_of_two_squares": true,
+      "order_d": 62,
+      "paley_prime_power": true,
+      "representation": [
+        5,
+        6
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 65,
+      "is_sum_of_two_squares": true,
+      "order_d": 66,
+      "paley_prime_power": false,
+      "representation": [
+        1,
+        8
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 69,
+      "is_sum_of_two_squares": false,
+      "order_d": 70,
+      "paley_prime_power": false,
+      "representation": null,
+      "strict_gap_proved": true
+    },
+    {
+      "d_minus_1": 73,
+      "is_sum_of_two_squares": true,
+      "order_d": 74,
+      "paley_prime_power": true,
+      "representation": [
+        3,
+        8
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 77,
+      "is_sum_of_two_squares": false,
+      "order_d": 78,
+      "paley_prime_power": false,
+      "representation": null,
+      "strict_gap_proved": true
+    },
+    {
+      "d_minus_1": 81,
+      "is_sum_of_two_squares": true,
+      "order_d": 82,
+      "paley_prime_power": true,
+      "representation": [
+        0,
+        9
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 85,
+      "is_sum_of_two_squares": true,
+      "order_d": 86,
+      "paley_prime_power": false,
+      "representation": [
+        2,
+        9
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 89,
+      "is_sum_of_two_squares": true,
+      "order_d": 90,
+      "paley_prime_power": true,
+      "representation": [
+        5,
+        8
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 93,
+      "is_sum_of_two_squares": false,
+      "order_d": 94,
+      "paley_prime_power": false,
+      "representation": null,
+      "strict_gap_proved": true
+    },
+    {
+      "d_minus_1": 97,
+      "is_sum_of_two_squares": true,
+      "order_d": 98,
+      "paley_prime_power": true,
+      "representation": [
+        4,
+        9
+      ],
+      "strict_gap_proved": false
+    },
+    {
+      "d_minus_1": 101,
+      "is_sum_of_two_squares": true,
+      "order_d": 102,
+      "paley_prime_power": true,
+      "representation": [
+        1,
+        10
+      ],
+      "strict_gap_proved": false
+    }
+  ],
+  "theorem_tag": "Theorem 1 (Belevitch Sum-of-Two-Squares Dichotomy d <= 102)",
+  "total_orders_checked": 25
+}

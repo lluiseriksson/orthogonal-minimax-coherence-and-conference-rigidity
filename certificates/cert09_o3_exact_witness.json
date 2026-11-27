@@ -1,0 +1,16 @@
+{
+  "denominator": 3,
+  "dimension_d": 3,
+  "exact_tightness": true,
+  "first_row": [
+    1,
+    -2,
+    -2
+  ],
+  "max_numerator": 2,
+  "mu_exact": "2/3",
+  "mu_squared_exact": "4/9",
+  "orthogonality_M_T_M_eq_denom2_I": true,
+  "secant_lower_bound_sq": "4/9",
+  "theorem_tag": "Theorem 2 (Exact O(3) Minimax Witness mu=2/3)"
+}
